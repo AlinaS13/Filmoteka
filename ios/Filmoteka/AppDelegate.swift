@@ -24,7 +24,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     window = UIWindow(frame: UIScreen.main.bounds)
 
     factory.startReactNative(
-      withModuleName: "Filmoteka",
+      withModuleName: "MoviePulse",
       in: window,
       launchOptions: launchOptions
     )

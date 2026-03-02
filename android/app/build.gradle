@@ -117,3 +117,12 @@ dependencies {
         implementation jscFlavor
     }
 }
+
+// RN 0.84 + New Architecture can fail on `externalNativeBuildClean*` when
+// autolinked codegen JNI folders are absent in node_modules after reinstall.
+// We keep regular clean/install flows stable by skipping only these clean tasks.
+tasks.configureEach { task ->
+    if (task.name.startsWith("externalNativeBuildClean")) {
+        task.enabled = false
+    }
+}
